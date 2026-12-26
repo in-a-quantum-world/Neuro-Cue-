@@ -97,7 +97,7 @@ class FERInference:
 
         # Load model
         print(f"[FER] Loading model from {model_path} on {self.device}...")
-        ckpt = torch.load(model_path, map_location=self.device, weights_only=False)
+        ckpt = torch.load(model_path, map_location=self.device, weights_only=True)
 
         self.img_size = ckpt.get("img_size", 96)
         num_classes = ckpt.get("num_classes", 7)
